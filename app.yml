@@ -1,0 +1,58 @@
+# GitHub App Manifest for Cookie Licker Detector
+# Visit https://github.com/settings/apps/new to create your app using this manifest
+
+name: Cookie Licker Detector
+description: >
+  Monitors assigned users on GitHub issues and detects "cookie lickers" 
+  - users who claim issues but don't make progress. Calculates consistency 
+  scores based on commit activity and provides visual status updates.
+
+# The homepage of your GitHub App
+url: https://github.com/your-username/cookie-licker-detector
+
+# A URL to the homepage of your GitHub App
+homepage_url: https://github.com/your-username/cookie-licker-detector
+
+# Webhook URL (change this to your deployed app URL or use smee.io for development)
+webhook_url: https://your-deployed-app-url.com/
+
+public: true
+
+# Repository permissions
+default_permissions:
+  issues: write
+  metadata: read
+  pull_requests: read
+  contents: read
+
+# Organization permissions (if you want to install on organizations)
+default_organization_permissions:
+  issues: write
+  metadata: read
+  pull_requests: read
+  contents: read
+
+# Repository events
+default_events:
+  - issues
+  - pull_request
+  - issue_comment
+
+# User permissions (leave empty for now)
+default_user_permissions: {}
+
+# Specify which account types can install this GitHub App
+installation_target_type: organization
+
+# Configuration URL (optional)
+# setup_url: https://your-app-url.com/setup
+
+# Description shown on the marketplace
+short_description: "Detect and monitor inactive assignees on GitHub issues"
+
+# Author information
+author: "Your Name"
+support_url: "https://github.com/your-username/cookie-licker-detector/issues"
+
+# App logo (optional - you can upload a logo after creating the app)
+# logo_url: https://your-domain.com/logo.png

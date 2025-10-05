@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍪 Cookie Licker Detector</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍪</h1>
+            <p class="subtitle">Cookie Licker Detector</p>
+        </header>
+
+        <div class="input-section">
+            <form id="analyzeForm">
+                <div class="input-group">
+                    <label for="issueUrl">GitHub Issue URL</label>
+                    <input
+                        type="url"
+                        id="issueUrl"
+                        name="issueUrl"
+                        placeholder="https://github.com/owner/repo/issues/123"
+                        required
+                    >
+                    <button type="submit" id="analyzeBtn">
+                        <i class="fas fa-search"></i>
+                        Analyze
+                    </button>
+                </div>
+                <p class="help-text">
+                    Enter any public GitHub issue URL
+                </p>
+            </form>
+        </div>
+
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyzing...</p>
+        </div>
+
+        <div id="errorMessage" class="error hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="error-text"></span>
+        </div>
+
+        <div id="results" class="results hidden">
+            <!-- Results will be populated here -->
+        </div>
+    </div>
+
+    <script src="octokit.bundle.js"></script>
+    <script src="popup.bundle.js"></script>
+</body>
+</html>
